@@ -1,0 +1,11 @@
+[Unit]
+Description=Rewrite Chromium PWA desktop files onto the host
+# Started by pwa-watcher.path. The script reads the Desktop directory on the
+# host disk and writes ~/.local/share/applications. It does not need the
+# Distrobox to be running.
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/watch_browser_desktop.sh
+# Environment=CONTAINER_DESKTOP_DIRECTORY=%h/distrobox/CONTAINER/Desktop
+# Environment=HOST_BROWSER_WRAPPER=%h/.local/bin/brave-with-video-accelerated

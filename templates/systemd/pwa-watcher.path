@@ -1,0 +1,22 @@
+[Unit]
+Description=Watch Distrobox container Desktop for Chromium PWA desktop files
+# Default template. Not live-tested on the author's machine (that host still
+# runs the watchexec unit). Replace CONTAINER and the Desktop path.
+
+[Path]
+# Host path of the bind-mounted box Desktop. Custom --home example:
+#   %h/distrobox/email-dbx/Desktop
+# Box that uses the host home:
+#   %h/Desktop
+PathChanged=%h/distrobox/CONTAINER/Desktop
+PathModified=%h/distrobox/CONTAINER/Desktop
+Unit=pwa-watcher.service
+MakeDirectory=true
+# Brave can emit several events per .desktop write. Stay under the limit so
+# systemd does not disable the path unit; the oneshot still coalesces by
+# running once and rewriting every matching file.
+TriggerLimitIntervalSec=10
+TriggerLimitBurst=50
+
+[Install]
+WantedBy=default.target

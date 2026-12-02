@@ -1,0 +1,15 @@
+[Unit]
+Description=Watch PWA desktop files from inside the Distrobox (proven alternative)
+# Optional. This is what the author's email-dbx machine actually runs.
+# Prefer pwa-watcher.path on a new install.
+# Replace CONTAINER and the host-exec path.
+Requires=start-CONTAINER.service
+After=start-CONTAINER.service
+StartLimitBurst=3
+StartLimitIntervalSec=100
+
+[Service]
+# watchexec must be installed inside the box. -n is desktop notify on run.
+ExecStart=/usr/bin/distrobox-enter -n CONTAINER -- watchexec -n --watch ~/Desktop distrobox-host-exec %h/.local/bin/watch_browser_desktop.sh
+Restart=on-failure
+RestartSec=30
